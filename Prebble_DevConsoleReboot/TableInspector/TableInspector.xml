@@ -1,0 +1,265 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+    <Script file="TableInspectorLineMixin.lua"/>
+    <Script file="TableInspector.lua"/>
+
+    <Button name="TableInspectorLineTemplate" inherits="ScrollListItemTemplate" virtual="true">
+        <Size y="20"/>
+        <Layers>
+            <Layer level="BACKGROUND">
+                <Texture name="$parentAlternative" parentKey="Alternative" setAllPoints="true" hidden="true">
+                    <Color r="0" g="0" b="0" a="0.2"/>
+                </Texture>
+            </Layer>
+            <Layer>
+                <FontString name="$parentKey" parentKey="Key" justifyH="LEFT" inherits="GameFontNormalSmall">
+                    <Size x="0" y="20"/>
+                    <Anchors>
+                        <Anchor point="LEFT" x="4"/>
+                    </Anchors>
+                </FontString>
+
+                <FontString name="$parentValue" parentKey="Value" justifyH="RIGHT" inherits="GameFontHighlightSmall">
+                    <Size x="0" y="20"/>
+                    <Anchors>
+                        <Anchor point="LEFT" relativeTo="$parentKey" relativePoint="RIGHT" x="8"/>
+                        <Anchor point="RIGHT" x="-4"/>
+                    </Anchors>
+                </FontString>
+            </Layer>
+        </Layers>
+        <Scripts>
+            <OnLoad>
+                MixinAndLoadScripts(self, "TableInspectorLineMixin")
+            </OnLoad>
+        </Scripts>
+        <HighlightTexture alphaMode="ADD">
+            <Color r="0.1" g="0.1" b="0.1" a="1"/>
+        </HighlightTexture>
+    </Button>
+
+    <Frame name="TableInspectorFrame" movable="true" enableMouse="true" frameStrata="FULLSCREEN" hidden="true" inherits="DC_DefaultPanelTemplate">
+        <Size x="600" y="380"/>
+        <Anchors>
+            <Anchor point="CENTER"/>
+        </Anchors>
+
+        <Layers>
+            <Layer level="BACKGROUND">
+                <Texture name="$parentBackground" parentKey="Background">
+                    <Anchors>
+                        <Anchor point="TOPLEFT" x="4" y="-4"/>
+                        <Anchor point="BOTTOMRIGHT" x="-4" y="4"/>
+                    </Anchors>
+                    <Color r="0.05" g="0.05" b="0.05" a="0.9"/>
+                </Texture>
+            </Layer>
+        </Layers>
+
+        <Frames>
+            <Button name="$parentCloseButton" parentKey="ClosePanelButton" inherits="UIPanelCloseButton">
+                <Anchors>
+                    <Anchor point="TOPRIGHT" relativePoint="TOPRIGHT" x="6" y="5"/>
+                </Anchors>
+            </Button>
+
+            <EditBox name="$parentSearch" parentKey="Search" autoFocus="false">
+                <Size x="280" y="20"/>
+                <Anchors>
+                    <Anchor point="TOPLEFT" x="48" y="-24"/>
+                </Anchors>
+                <FontString inherits="ChatFontSmall"/>
+                <Backdrop bgFile="Interface\ChatFrame\ChatFrameBackground" edgeFile="Interface\Tooltips\UI-Tooltip-Border" tile="true">
+                    <BackgroundInsets>
+                        <AbsInset left="3" right="3" top="3" bottom="3"/>
+                    </BackgroundInsets>
+                    <TileSize>
+                        <AbsValue val="16"/>
+                    </TileSize>
+                    <EdgeSize>
+                        <AbsValue val="12"/>
+                    </EdgeSize>
+                    <Color r="0" g="0" b="0" a="0.6"/>
+                </Backdrop>
+
+                <Layers>
+                    <Layer>
+                        <FontString name="$parentLabel" parentKey="Label" text="Table: " inherits="GameFontNormalSmall">
+                            <Anchors>
+                                <Anchor point="RIGHT" relativePoint="LEFT" x="-4"/>
+                            </Anchors>
+                        </FontString>
+                        <FontString name="$parentInstructionText" parentKey="InstructionText" text="Search a global table or function.." inherits="GameFontDisableSmall">
+                            <Anchors>
+                                <Anchor point="LEFT" x="6"/>
+                                <Anchor point="RIGHT" x="-6"/>
+                            </Anchors>
+                        </FontString>
+                    </Layer>
+                </Layers>
+
+                <Scripts>
+                    <OnEnterPressed>
+                        self:GetParent():SearchObject(self:GetText())
+                        self:ClearFocus()
+                    </OnEnterPressed>
+                    <OnEscapePressed>
+                        self:ClearFocus()
+                    </OnEscapePressed>
+                    <OnTextChanged>
+                        if self.InstructionText then
+                            self.InstructionText:SetShown((self:GetText() or "") == "")
+                        end
+                    </OnTextChanged>
+                    <OnEditFocusGained>
+                        if self.InstructionText then self.InstructionText:Hide() end
+                    </OnEditFocusGained>
+                    <OnEditFocusLost>
+                        if self.InstructionText and (self:GetText() or "") == "" then
+                            self.InstructionText:Show()
+                        end
+                    </OnEditFocusLost>
+                </Scripts>
+            </EditBox>
+
+            <EditBox name="$parentFilterSearch" parentKey="FilterSearch" autoFocus="false">
+                <Size x="120" y="20"/>
+                <Anchors>
+                    <Anchor point="TOPRIGHT" x="-8" y="-24"/>
+                </Anchors>
+                <FontString inherits="ChatFontSmall"/>
+                <Backdrop bgFile="Interface\ChatFrame\ChatFrameBackground" edgeFile="Interface\Tooltips\UI-Tooltip-Border" tile="true">
+                    <BackgroundInsets>
+                        <AbsInset left="3" right="3" top="3" bottom="3"/>
+                    </BackgroundInsets>
+                    <TileSize>
+                        <AbsValue val="16"/>
+                    </TileSize>
+                    <EdgeSize>
+                        <AbsValue val="12"/>
+                    </EdgeSize>
+                    <Color r="0" g="0" b="0" a="0.6"/>
+                </Backdrop>
+
+                <Layers>
+                    <Layer>
+                        <FontString name="$parentLabel" parentKey="Label" text="Filter: " inherits="GameFontNormalSmall">
+                            <Anchors>
+                                <Anchor point="RIGHT" relativePoint="LEFT" x="-4"/>
+                            </Anchors>
+                        </FontString>
+                    </Layer>
+                </Layers>
+
+                <Scripts>
+                    <OnEnterPressed>
+                        self:GetParent():FilterObject(self:GetText())
+                        self:ClearFocus()
+                    </OnEnterPressed>
+                    <OnEscapePressed>
+                        self:ClearFocus()
+                    </OnEscapePressed>
+                </Scripts>
+            </EditBox>
+
+            <Button name="$parentSelectTarget" parentKey="SelectTarget" text="Select Frame" inherits="UIPanelButtonTemplate">
+                <Size x="120" y="20"/>
+                <Anchors>
+                    <Anchor point="BOTTOMLEFT" x="8" y="8"/>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        self:GetParent():TargetFrame()
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="$parentRefresh" parentKey="Refresh" text="Refresh" inherits="UIPanelButtonTemplate">
+                <Size x="120" y="20"/>
+                <Anchors>
+                    <Anchor point="LEFT" relativeTo="$parentSelectTarget" relativePoint="RIGHT" x="4"/>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        self:GetParent():Refresh()
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="$parentGoBackButton" parentKey="GoBackButton" text="Back" inherits="UIPanelButtonTemplate">
+                <Size x="80" y="20"/>
+                <Anchors>
+                    <Anchor point="BOTTOMRIGHT" x="-8" y="8"/>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        self:GetParent():GoBack()
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="$parentCopyEntireTableButton" parentKey="CopyEntireTableButton" text="Copy Table" inherits="UIPanelButtonTemplate">
+                <Size x="100" y="20"/>
+                <Anchors>
+                    <Anchor point="RIGHT" relativeTo="$parentGoBackButton" relativePoint="LEFT" x="-24"/>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        self:GetParent():CopyEntireTable()
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Frame name="$parentInspectedTableList" parentKey="InspectedTableList" inherits="ProportionalScrollListTemplate">
+                <Size x="572" y="300"/>
+                <Anchors>
+                    <Anchor point="TOPLEFT" x="4" y="-48"/>
+                </Anchors>
+            </Frame>
+
+            <Frame name="$parentInstruction" parentKey="Instruction">
+                <Size x="592" y="300"/>
+                <Anchors>
+                    <Anchor point="TOPLEFT" x="4" y="-48"/>
+                    <Anchor point="TOPRIGHT" x="-4" y="-48"/>
+                </Anchors>
+
+                <Layers>
+                    <Layer>
+                        <FontString name="$parentText" parentKey="Text" text="-- No Data --" inherits="GameFontDisable">
+                            <Anchors>
+                                <Anchor point="CENTER"/>
+                            </Anchors>
+                        </FontString>
+                    </Layer>
+                </Layers>
+            </Frame>
+        </Frames>
+        <Scripts>
+            <OnLoad>
+                MixinAndLoadScripts(self, "TableInspectorMixin")
+            </OnLoad>
+            <OnDragStart>
+                self:StartMoving()
+            </OnDragStart>
+            <OnDragStop>
+                self:StopMovingOrSizing()
+            </OnDragStop>
+        </Scripts>
+    </Frame>
+
+    <Frame name="TableInspectSelectFrame" parent="UIParent" frameStrata="FULLSCREEN_DIALOG" hidden="true">
+        <Size x="380" y="180"/>
+        <Anchors>
+            <Anchor point="CENTER" y="180"/>
+        </Anchors>
+        <Layers>
+            <Layer>
+                <FontString name="$parentText" parentKey="Text" text="Left Click to Target a Frame|nRight Click to Cancel" inherits="GameFontNormalLarge">
+                    <Anchors>
+                        <Anchor point="CENTER"/>
+                    </Anchors>
+                </FontString>
+            </Layer>
+        </Layers>
+    </Frame>
+</Ui>

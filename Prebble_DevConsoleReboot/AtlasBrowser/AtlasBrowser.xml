@@ -1,0 +1,47 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+    <Script file="AtlasBrowser.lua"/>
+
+    <Frame name="AtlasBrowser" movable="true" enableMouse="true" frameStrata="FULLSCREEN" hidden="true" inherits="DC_DefaultPanelTemplate">
+        <Size x="420" y="180"/>
+        <Anchors>
+            <Anchor point="CENTER"/>
+        </Anchors>
+
+        <Frames>
+            <Button name="$parentCloseButton" parentKey="ClosePanelButton" inherits="UIPanelCloseButton">
+                <Anchors>
+                    <Anchor point="TOPRIGHT" relativePoint="TOPRIGHT" x="6" y="5"/>
+                </Anchors>
+            </Button>
+        </Frames>
+
+        <Layers>
+            <Layer>
+                <FontString name="$parentTitle" parentKey="TitleText" text="Atlas Browser" inherits="GameFontNormal">
+                    <Anchors>
+                        <Anchor point="TOP" y="-8"/>
+                    </Anchors>
+                </FontString>
+
+                <FontString name="$parentMessage" parentKey="Message" inherits="GameFontHighlight" justifyH="CENTER">
+                    <Size x="380" y="100"/>
+                    <Anchors>
+                        <Anchor point="CENTER"/>
+                    </Anchors>
+                </FontString>
+            </Layer>
+        </Layers>
+
+        <Scripts>
+            <OnLoad>
+                AtlasBrowser_Init(self)
+            </OnLoad>
+            <OnDragStart>
+                self:StartMoving()
+            </OnDragStart>
+            <OnDragStop>
+                self:StopMovingOrSizing()
+            </OnDragStop>
+        </Scripts>
+    </Frame>
+</Ui>

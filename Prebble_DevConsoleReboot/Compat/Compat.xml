@@ -1,0 +1,12 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+    <Script file="Mixin.lua"/>
+    <Script file="Util.lua"/>
+    <Script file="KnownEvents.lua"/>
+    <Script file="CallbackRegistry.lua"/>
+    <Script file="CHook.lua"/>
+    <Script file="CVar.lua"/>
+    <Script file="Templates.lua"/>
+    <Include file="Templates.xml"/>
+    <Script file="ScrollList.lua"/>
+    <Include file="ScrollList.xml"/>
+</Ui>

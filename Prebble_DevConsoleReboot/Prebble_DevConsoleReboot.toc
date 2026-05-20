@@ -1,0 +1,14 @@
+## Interface: 30300
+## Title: Dev Console Reboot
+## Notes: Ascension UI Development Tools — ported to Ebonhold (3.3.5a)
+## Author: Prebble(port) / Ascension (original) // Ported Using Claude Ai pro.
+## Version: 1.0
+## LoadOnDemand: 0
+## SavedVariables: DevConsoleHistory, DevConsoleAliases
+## DefaultState: enabled
+
+Compat\Compat.xml
+Console\DevConsole.xml
+EventTrace\EventTrace.xml
+TableInspector\TableInspector.xml
+AtlasBrowser\AtlasBrowser.xml

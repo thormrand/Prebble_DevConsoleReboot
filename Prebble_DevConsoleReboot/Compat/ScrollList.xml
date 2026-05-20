@@ -1,0 +1,47 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+    <!--
+        Virtual templates that mirror Ascension's
+        ProportionalScrollListTemplate / ScrollListItemTemplate /
+        ScrollListItemTextTemplate. The Lua mixins live in ScrollList.lua.
+    -->
+
+    <Button name="ScrollListItemTemplate" virtual="true">
+        <Size x="200" y="20"/>
+        <Scripts>
+            <OnLoad>
+                MixinAndLoadScripts(self, "ScrollListItemBaseMixin")
+            </OnLoad>
+        </Scripts>
+        <NormalFont style="GameFontHighlightSmall"/>
+        <HighlightTexture file="Interface\QuestFrame\UI-QuestTitleHighlight" alphaMode="ADD"/>
+    </Button>
+
+    <Button name="ScrollListItemTextTemplate" virtual="true">
+        <Size x="200" y="16"/>
+        <Layers>
+            <Layer level="ARTWORK">
+                <FontString name="$parentText" parentKey="Text" inherits="GameFontHighlightSmall" justifyH="LEFT">
+                    <Anchors>
+                        <Anchor point="LEFT" x="4" y="0"/>
+                        <Anchor point="RIGHT" x="-4" y="0"/>
+                    </Anchors>
+                </FontString>
+            </Layer>
+        </Layers>
+        <Scripts>
+            <OnLoad>
+                MixinAndLoadScripts(self, "ScrollListItemTextMixin")
+            </OnLoad>
+        </Scripts>
+        <HighlightTexture file="Interface\QuestFrame\UI-QuestTitleHighlight" alphaMode="ADD"/>
+    </Button>
+
+    <Frame name="ProportionalScrollListTemplate" virtual="true">
+        <Scripts>
+            <OnLoad>
+                MixinAndLoadScripts(self, "ScrollListMixin")
+            </OnLoad>
+        </Scripts>
+    </Frame>
+
+</Ui>

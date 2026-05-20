@@ -1,0 +1,73 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+    <!--
+        Vanilla 3.3.5a stand-ins for the Ascension/Blizzard 9.x panel
+        templates the source addon used:
+          BasicFrameTemplate, DefaultPanelTemplate, NineSlicePanelTemplate2,
+          InsetFrameTemplate2, InsetFrameNoBGTemplate2.
+        We use the dialog-box backdrop that ships with 3.3.5a so we don't
+        depend on artwork we don't have.
+    -->
+
+    <!-- ConsoleFont: built-in in modern WoW, missing from 3.3.5a. Define a
+         monospaced fallback so EditBoxes and FontStrings inheriting it work.
+         3.3.5 schema requires <FontHeight><AbsValue/></FontHeight>; the
+         `height` attribute used in modern clients is rejected here. -->
+    <Font name="ConsoleFont" virtual="true" font="Fonts\ARIALN.TTF">
+        <FontHeight>
+            <AbsValue val="12"/>
+        </FontHeight>
+        <Color r="1" g="1" b="1"/>
+    </Font>
+
+    <Frame name="DC_BasicFrameTemplate" virtual="true" enableMouse="true" movable="true">
+        <Backdrop bgFile="Interface\DialogFrame\UI-DialogBox-Background"
+                  edgeFile="Interface\DialogFrame\UI-DialogBox-Border"
+                  tile="true">
+            <BackgroundInsets>
+                <AbsInset left="11" right="12" top="12" bottom="11"/>
+            </BackgroundInsets>
+            <TileSize>
+                <AbsValue val="32"/>
+            </TileSize>
+            <EdgeSize>
+                <AbsValue val="32"/>
+            </EdgeSize>
+        </Backdrop>
+
+        <Layers>
+            <Layer level="OVERLAY">
+                <FontString name="$parentTitleText" parentKey="TitleText" inherits="GameFontNormal" justifyH="CENTER">
+                    <Anchors>
+                        <Anchor point="TOP" x="0" y="-7"/>
+                    </Anchors>
+                </FontString>
+            </Layer>
+        </Layers>
+
+        <Scripts>
+            <OnLoad>
+                DevConsoleBasicFrame_OnLoad(self)
+            </OnLoad>
+        </Scripts>
+    </Frame>
+
+    <Frame name="DC_DefaultPanelTemplate" inherits="DC_BasicFrameTemplate" virtual="true"/>
+    <Frame name="DC_NineSlicePanelTemplate2" inherits="DC_BasicFrameTemplate" virtual="true"/>
+
+    <Frame name="DC_InsetFrameTemplate2" virtual="true">
+        <Backdrop bgFile="Interface\BUTTONS\WHITE8x8" tile="true">
+            <BackgroundInsets>
+                <AbsInset left="0" right="0" top="0" bottom="0"/>
+            </BackgroundInsets>
+            <Color r="0" g="0" b="0" a="0.4"/>
+        </Backdrop>
+        <Scripts>
+            <OnLoad>DevConsoleInsetFrame_OnLoad(self)</OnLoad>
+        </Scripts>
+    </Frame>
+
+    <Frame name="DC_InsetFrameNoBGTemplate2" virtual="true"/>
+
+    <!-- Simple "standard button" used by inspector/eventtrace/atlas browser. -->
+    <Button name="DC_StandardButtonTemplate" inherits="UIPanelButtonTemplate" virtual="true"/>
+</Ui>
